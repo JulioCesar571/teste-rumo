@@ -339,6 +339,22 @@ body.recording{overflow:hidden}
 .care{border-color:var(--amber)}
 .rec-grid>:last-child:nth-child(odd){grid-column:1/-1}
 .card a.btn,.livro a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.lv-top{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.lv-info{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.lv-info h3{margin:0}
+.lv-info .tags{flex-wrap:wrap}
+.capa{position:relative;flex:0 0 84px;width:84px;aspect-ratio:2/3;border-radius:6px 10px 10px 6px;overflow:hidden;background:var(--steel2);border:1px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.45),inset 3px 0 0 rgba(255,255,255,.06)}
+.capa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.capa-g{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:10px 8px 9px 11px;box-sizing:border-box}
+.capa-g::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc,var(--ember))}
+.capa-g::after{content:"";position:absolute;left:11px;right:8px;top:calc(50% + 4px);height:0;border-top:1.5px solid var(--cc,var(--ember));opacity:.0}
+.capa-t{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1;font-size:13px;color:var(--bone);overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow-wrap:break-word;hyphens:auto}
+.capa-a{font-family:var(--mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--cc,var(--ember));line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.capa.real .capa-g{visibility:hidden}
+.lv-resumo{margin:0;font-size:14px;line-height:1.5;color:var(--bone)}
+.lv-resumo b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);font-weight:500}
+@media (max-width:360px){.capa{flex-basis:70px;width:70px}.capa-t{font-size:12px}}
 </style>
 
 <div class="app">
@@ -842,6 +858,11 @@ X('elev_front','Elevação frontal','ombro',2,{om:2},'Sem balançar o tronco; su
 X('post_maq','Voador invertido','ombro',1,{om:0,pu:0},'Peito apoiado, braços abertos até a linha do tronco.');
 X('face_pull','Face pull na polia','ombro',1,{om:0,ce:0},'Polia na altura do rosto; leve as mãos às orelhas abrindo os cotovelos.');
 X('remada_alta','Remada alta','ombro',2,{om:3,pu:2,co:1},'Cotovelos sobem até a linha do ombro.');
+X('arnold','Desenvolvimento Arnold','ombro',2,{om:3,pu:1,co:1},'Comece com as palmas para o rosto e gire os punhos durante a subida, sem arquear a lombar.');
+X('cruc_inv_halter','Crucifixo inverso com halteres','ombro',2,{lo:2,om:1,fl:1},'Tronco inclinado e coluna neutra; abra os braços até a altura do tronco, cotovelos levemente flexionados.');
+X('desenv_unil','Desenvolvimento unilateral com halter','ombro',2,{om:3,pu:1,co:1,lo:1},'Em pé, abdômen firme para não inclinar o tronco para o lado; empurre o halter em linha reta sobre o ombro.');
+X('elev_lat_sent','Elevação lateral sentado','ombro',1,{om:1},'Costas apoiadas no encosto; suba até a linha do ombro, sem balançar. Boa opção quando a lombar ou os joelhos incomodam.');
+X('elev_y','Elevação em Y','ombro',2,{om:2},'Braços sobem na diagonal, formando um Y, com os polegares para cima; use carga leve e não encolha os ombros.');
 /* costas */
 X('puxada_frente','Puxada na frente','costas',1,{om:1,gr:2,co:1},'Puxe a barra até a altura do queixo, levando os cotovelos para baixo e para trás.');
 X('puxada_neutra','Puxada com pegada neutra','costas',1,{om:1,gr:1,co:1},'Pegada triângulo; peito alto e cotovelos junto às costelas.');
@@ -851,8 +872,13 @@ X('remada_curv','Remada curvada com barra','costas',3,{lo:3,gr:2,co:1,fl:1},'Tro
 X('remada_apoio','Remada com apoio no peito','costas',1,{lo:0,gr:1,co:1},'Peito apoiado no banco inclinado; puxe os cotovelos para trás.');
 X('remada_cabo','Remada sentada na polia','costas',1,{lo:1,gr:1,co:1},'Tronco firme; leve as escápulas uma em direção à outra.');
 X('remada_maq','Remada na máquina com apoio','costas',1,{lo:0,gr:1,om:0,co:0},'Peito apoiado, pegada neutra quando houver.');
-X('remada_unil','Remada unilateral com halter','costas',1,{lo:1,gr:1},'Mão e joelho no banco; coluna neutra.');
+X('remada_unil','Serrote (remada unilateral com halter)','costas',1,{lo:1,gr:1},'Mão e joelho no banco; coluna neutra. Puxe o halter em direção ao quadril, como quem dá a partida em um serrote.');
 X('terra','Levantamento terra','costas',3,{lo:3,gr:3,qu:2,jo:1,va:2,co:1,fl:1},'Barra rente à perna, coluna neutra, empurre o chão.');
+X('puxada_supinada','Puxada com pegada supinada','costas',1,{om:1,co:2,pu:1,gr:2},'Palmas para o rosto, mãos na largura dos ombros; leve os cotovelos para baixo e para trás, sem balançar o tronco.');
+X('pulldown_reto','Pulldown com braços estendidos','costas',1,{om:2,lo:1},'Braços quase retos, tronco levemente inclinado; leve a barra até as coxas, como quem empurra a polia para baixo com as costas.');
+X('pullover_halter','Pullover com halter','costas',2,{om:3,co:1,de:1},'Deitado no banco, cotovelos levemente flexionados; leve o halter atrás da cabeça só até onde o ombro estiver confortável.');
+X('remada_cavalinho','Remada cavalinho (barra T)','costas',2,{lo:2,gr:2,co:1,fl:1},'Tronco a uns 45°, coluna neutra; puxe a barra em direção ao peito, com os cotovelos junto ao corpo.');
+X('remada_cabo_unil','Remada unilateral na polia baixa','costas',1,{lo:0,gr:1,co:1},'Sentado, tronco firme e sem girar; puxe a mão até a costela e volte devagar.');
 /* bíceps e tríceps */
 X('rosca_direta','Rosca direta com barra','biceps',1,{co:2,pu:2,gr:1},'Cotovelos fixos ao lado do corpo.');
 X('rosca_halter','Rosca alternada com halteres','biceps',1,{co:1,pu:0,gr:1},'Gire a palma para cima durante a subida.');
@@ -1034,14 +1060,18 @@ S_('GLa','i',['hip_thrust','ext_quad_cabo','ponte','abdutora_maq']);
 S_('PHa','c',['supino_reto','supino_hlt','peito_maq','supino_solo','flexao_inc']);
 S_('PHb','c',['supino_hlt','peito_maq','supino_incl','supino_solo','flexao_inc']);
 S_('PIa','i',['supino_incl','voador','crossover','peito_maq','flexao_inc']);
-S_('PVa','c',['desenv_halter','desenv_maq','landmine','elev_lat','elev_lat_cabo']);
-S_('PVb','c',['landmine','desenv_maq','desenv_halter','elev_lat_cabo','elev_lat']);
+S_('PVa','c',['desenv_halter','desenv_maq','desenv_unil','landmine','elev_lat','elev_lat_cabo']);
+S_('PVb','c',['arnold','landmine','desenv_maq','desenv_halter','desenv_unil','elev_lat_cabo','elev_lat']);
 S_('RVa','c',['barra_fixa','puxada_frente','puxada_neutra','barra_assist','remada_maq']);
-S_('RVb','c',['puxada_neutra','puxada_frente','remada_maq','remada_cabo']);
-S_('RHa','c',['remada_curv','remada_cabo','remada_apoio','remada_maq','remada_unil']);
-S_('RHb','c',['remada_apoio','remada_unil','remada_maq','remada_cabo']);
-S_('OLa','i',['elev_lat','elev_lat_cabo','post_maq','face_pull']);
+S_('RVb','c',['puxada_supinada','puxada_neutra','puxada_frente','remada_maq','remada_cabo']);
+S_('RHa','c',['remada_curv','remada_cavalinho','remada_cabo','remada_apoio','remada_maq','remada_unil']);
+S_('RHb','c',['remada_unil','remada_apoio','remada_maq','remada_cabo','remada_cabo_unil']);
+S_('RIa','i',['pulldown_reto','pullover_halter']);
+S_('RIb','i',['pullover_halter','pulldown_reto']);
+S_('OLa','i',['elev_lat','elev_lat_sent','elev_lat_cabo','post_maq','face_pull']);
+S_('OLb','i',['elev_y','elev_front','elev_lat_cabo','elev_lat_sent']);
 S_('REAR','i',['face_pull','post_maq']);
+S_('REAR2','i',['cruc_inv_halter','post_maq','face_pull','elev_y']);
 S_('BI','i',['rosca_halter','rosca_cabo','rosca_martelo','rosca_direta','rosca_maq']);
 S_('TR','i',['triceps_corda','kickback','mergulho_maq','triceps_barra','triceps_frances','triceps_testa']);
 S_('CALF','i',['pant_pe','pant_sent','pant_leg']);
@@ -1057,16 +1087,16 @@ S_('EQ1','m',['equilibrio_uni','equilibrio_inst']);
 var SESS={
   FB_A:{nome:'Corpo inteiro A',tipo:'full',s:['Q1a','PHa','RVa','H1a','PVa','CORE1','BI','TR','CALF','REAR']},
   FB_B:{nome:'Corpo inteiro B',tipo:'full',s:['Q1b','PHb','RHa','H2a','OLa','CORE2','BI','CALF','TR']},
-  FB_C:{nome:'Corpo inteiro C',tipo:'full',s:['Q2a','PVb','RVb','H1b','PIa','CORE1','TR','REAR','BI']},
-  UP_A:{nome:'Superiores A',tipo:'sup',s:['PHa','RVa','PVa','RHb','OLa','BI','TR','REAR']},
-  UP_B:{nome:'Superiores B',tipo:'sup',s:['PHb','RHa','PIa','RVb','REAR','TR','BI','OLa']},
+  FB_C:{nome:'Corpo inteiro C',tipo:'full',s:['Q2a','PVb','RVb','H1b','PIa','CORE1','TR','REAR2','BI']},
+  UP_A:{nome:'Superiores A',tipo:'sup',s:['PHa','RVa','PVa','RHb','OLa','OLb','BI','TR','REAR']},
+  UP_B:{nome:'Superiores B',tipo:'sup',s:['PHb','RHa','PIa','RVb','PVb','REAR2','RIb','TR','BI','OLa']},
   LO_A:{nome:'Inferiores A',tipo:'inf',s:['Q1a','H1a','Q2a','H2a','CALF','CORE1','GLa']},
   LO_B:{nome:'Inferiores B',tipo:'inf',s:['Q1b','H1b','GLa','Q2b','H2a','CALF','CORE2']},
-  PUSH:{nome:'Empurrar',tipo:'sup',s:['PHa','PVa','PIa','OLa','TR','CORE1']},
-  PULL:{nome:'Puxar',tipo:'sup',s:['RVa','RHa','REAR','BI','RHb','CORE2']},
+  PUSH:{nome:'Empurrar',tipo:'sup',s:['PHa','PVa','PIa','OLa','OLb','TR','CORE1']},
+  PULL:{nome:'Puxar',tipo:'sup',s:['RVa','RHa','REAR','BI','RHb','RIa','CORE2']},
   LEGS:{nome:'Pernas',tipo:'inf',s:['Q1a','H1a','Q2a','H2a','CALF','GLa','CORE1']},
-  PUSH_B:{nome:'Empurrar B',tipo:'sup',s:['PHb','PVb','PIa','OLa','TR','CORE2']},
-  PULL_B:{nome:'Puxar B',tipo:'sup',s:['RVb','RHb','REAR','BI','RHa','CORE1']},
+  PUSH_B:{nome:'Empurrar B',tipo:'sup',s:['PHb','PVb','PIa','OLb','OLa','TR','CORE2']},
+  PULL_B:{nome:'Puxar B',tipo:'sup',s:['RVb','RHb','REAR2','BI','RHa','RIb','CORE1']},
   LEGS_B:{nome:'Pernas B',tipo:'inf',s:['Q1b','H1b','Q2b','H2a','CALF','GLa','CORE2']},
   CARDIO:{nome:'Cardio de base',tipo:'cardio',s:['CARZ','CORE2']},
   CARDIO_L:{nome:'Cardio leve',tipo:'cardio',s:['CARF']},
@@ -2554,12 +2584,13 @@ window.EL=(function(){
   })();
 
   /* ---------- TRÍCEPS ---------- */
-  function push(id,hold,pul,grip){
+  function push(id,hold,pul,flare){
+    /* cotovelos junto ao corpo, antebraço para a frente no início e para baixo no fim; a corda abre as mãos no final */
     T(def(id,{T:3,phases:'ext',hold:hold,views:'std',floorR:.9,pulleys:pul,mM:[['triceps'],['delt_p','fa_ex']],
-      pose:function(s){var a=lerpA([10,-90,100,-80],[8,-90,4,-90],s);return {hip:[0,.94],torso:lerp(6,6,s),head:0,arm:{a:[0,0]},armFK:FK(a),leg:{to:[.2,.08],bend:1},legL:{to:[-.2,.08],bend:1},foot:0,stance:.12}}}),MT.tri,'Deltoide posterior e antebraço');
+      pose:function(s){var a=lerpA([8,0,96,0],[4,0,14,flare],s);return {hip:[0,.94],torso:lerp(6,6,s),head:0,arm:{a:[0,0]},armFK:FK(a),leg:{to:[.2,.08],bend:1},legL:{to:[-.2,.08],bend:1},foot:0,stance:.12}}}),MT.tri,'Deltoide posterior e antebraço');
   }
-  push('triceps_corda','cable',[[.30,2.05,.05],[.30,2.05,-.05]]);
-  push('triceps_barra','cablebar',[[.30,2.05,0]]);
+  push('triceps_corda','cable',[[.30,2.05,.05],[.30,2.05,-.05]],80);
+  push('triceps_barra','cablebar',[[.30,2.05,0]],0);
 
   (function(){
     var hip=[0,.56];
@@ -2960,7 +2991,7 @@ window.EL=(function(){
 
   (function(){
     T(def('peroneais',{T:3.6,phases:['Gire para fora','Volte devagar','Segure','Respire'],hold:'ankle',views:'side',floorX:.3,floorR:1.2,pulleys:[[.85,.12,-.50]],bandJoint:'ankle',mM:[],mP:['tib','calf_s'],mS:[],
-      pose:function(s){var q=lerp(0,26,s);return {hip:[0,.10],torso:-8,head:0,arm:{a:[0,0]},armFK:FK([50,-60,40,-90]),legFK:{R:[sd(92,3,1),sd(92,3,1)],L:[sd(92,3,-1),sd(92,3,-1)]},foot:78,froll:{R:q,L:0}}}}),'Fibulares (eversão do tornozelo)','Tibial anterior');
+      pose:function(s){var q=lerp(0,26,s);return {hip:[0,.10],torso:-8,head:0,arm:{a:[0,0]},armFK:FK([16,125,10,125]),legFK:{R:[sd(92,3,1),sd(92,3,1)],L:[sd(92,3,-1),sd(92,3,-1)]},foot:78,froll:{R:q,L:0}}}}),'Fibulares (eversão do tornozelo)','Tibial anterior');
   })();
   (function(){
     T(def('abd_banda',{T:3.4,phases:'open',hold:'bandleg',views:'std',floorR:1.0,mM:[['glute_med'],['glute_max','delt_l']],
@@ -2973,6 +3004,118 @@ window.EL=(function(){
   })();
   T(def('queixo_tras',{T:4,cyc:true,phases:'hold',views:'std',floorR:.9,mM:[],mP:[],mS:['trap_up'],
     pose:function(s){var a=sin01(s);return {hip:[0,.94],torso:0,head:0,hx:-.045*a,arm:{a:[0,0]},leg:{to:[.02,.08],bend:1},foot:0,stance:.14}}}),'Flexores profundos do pescoço','Trapézio superior');
+})();
+
+/* Parte D: mais exercícios de costas e de ombros */
+(function(){
+  var E=window.EL,def=E.def,FK=E.FK,box=E.box,lerp=E.lerp,shp=E.shp,bench=E.bench,MT=E.MT;
+  function lg(x,y){return {to:[x==null?0:x,y==null?.08:y],bend:1}}
+  function T(o,p,s){o.mtP=p;o.mtS=s;return o}
+  function lerpA(a,b,s){return a.map(function(v,i){return lerp(v,b[i],s)})}
+
+  /* ---------- COSTAS ---------- */
+  /* puxada com pegada supinada: mesma máquina da puxada na frente, mãos mais juntas e palmas para o rosto */
+  (function(){
+    var hip=[-.15,.50];
+    var seat=[box(-.15,.39,0,.5,.1,.42,0,E.PAD),box(.12,.62,0,.14,.1,.34,0,E.PAD),box(.25,1.0,0,.06,2.0,.06,0,E.FR)];
+    T(def('puxada_supinada',{T:3.4,phases:'pull',hold:'cablebar',views:'std',floorR:1.0,props3:seat,pulleys:[[.25,2.1,0]],
+      mM:[['lat','biceps'],['teres','rhomb','delt_p']],
+      pose:function(s){var t=lerp(-3,-14,s),sh=shp(hip,t),h=[sh[0]+.13,lerp(sh[1]+.60,sh[1]+.02,s)];
+        return {hip:hip,torso:t,head:0,arm:{to:h,bend:-1},leg:{to:[.42,.08],bend:1},foot:0,grip:lerp(.17,.15,s),eflare:lerp(.2,.35,s),stance:.18}}}),
+      MT.lat+' e bíceps','Redondo maior, romboides e deltoide posterior');
+  })();
+
+  /* pulldown com braços estendidos na polia alta */
+  (function(){
+    var hip=[-.04,.88],t=22,sh=shp(hip,t);
+    T(def('pulldown_reto',{T:3.2,phases:'down',hold:'cablebar',views:'std',floorR:1.0,pulleys:[[.78,2.15,0]],
+      mM:[['lat','teres'],['triceps','pec_lo','abs']],
+      pose:function(s){var a=lerp(142,8,s);
+        return {hip:hip,torso:t,head:-t*.5,arm:{a:[0,0]},armFK:FK([a,0,a-5,0]),leg:{to:[.04,.08],bend:1},foot:0,stance:.14,kflare:.2}}}),
+      MT.lat+' (sem ajuda dos braços)','Redondo maior, tríceps (cabeça longa) e abdômen');
+  })();
+
+  /* pullover com halter, deitado no banco */
+  (function(){
+    var BP=[].concat(bench(-.18,1.28,.43)),hip=[0,.56];
+    T(def('pullover_halter',{T:3.6,phases:['Leve o halter atrás','Volte sobre o peito','Segure','Respire'],hold:'goblet',views:'lying',props3:BP,floorX:-.2,floorR:1.4,stance:.2,kflare:.4,
+      mM:[['lat','pec_lo'],['triceps','teres','serratus']],
+      pose:function(s){var a=lerpA([166,270,160,270],[112,196,108,196],s);
+        return {hip:hip,torso:-87,head:0,arm:{a:[0,0]},armFK:FK(a),leg:{to:[.5,.08],bend:1},foot:0}}}),
+      MT.lat+' e peitoral inferior','Tríceps, redondo maior e serrátil');
+  })();
+
+  /* remada cavalinho (barra T): barra presa à landmine, mãos em pegada neutra */
+  (function(){
+    var hip=[-.17,.88],t=48,sh=shp(hip,t);
+    T(def('remada_cavalinho',{T:3.2,phases:'pull',hold:'landmine',pulleys:[[1.5,.06,0]],views:'std',floorR:1.1,
+      mM:[['lat','rhomb','trap_mid'],['biceps','delt_p','erector']],
+      props3:[box(1.5,.04,0,.18,.08,.18,0,E.FR)],
+      pose:function(s){var h=[lerp(sh[0]+.10,sh[0]-.10,s),lerp(sh[1]-.50,sh[1]-.20,s)];
+        return {hip:hip,torso:t,head:-t*.3,arm:{to:h,bend:-1},leg:lg(0,.08),foot:0,grip:.09,eflare:.1,stance:.20,kflare:.25}}}),
+      MT.lat+', romboides e trapézio','Deltoide posterior, bíceps e eretores');
+  })();
+
+  /* remada unilateral na polia baixa, sentado */
+  (function(){
+    var hip=[-.30,.46];
+    T(def('remada_cabo_unil',{T:3.2,phases:'pull',hold:'cable',single:'R',views:'std',floorR:1.0,pulleys:[[1.1,.44,.06]],
+      mM:[['lat','rhomb','trap_mid'],['biceps','delt_p','teres']],
+      props3:[box(-.30,.35,0,.5,.1,.38,0,E.PAD),box(.62,.12,0,.05,.5,.5,-12,E.FR),box(.9,.05,0,.9,.07,.3,0,E.FR)],
+      pose:function(s){var t=lerp(10,-4,s),sh=shp(hip,t),h=[sh[0]+lerp(.52,.12,s),sh[1]-.30];
+        return {hip:hip,torso:t,head:-t*.4,arm:{a:[0,0]},armR:{to:h,bend:-1},armL:{to:[sh[0]+.10,sh[1]-.55],bend:-1},leg:{to:[.40,.14],bend:1},foot:20,grip:.10,eflare:.1,stance:.14}}}),
+      MT.lat+' e romboides (um lado de cada vez)','Bíceps, deltoide posterior e redondo menor');
+  })();
+
+  /* ---------- OMBROS ---------- */
+  var seat=[box(-.05,.39,0,.5,.1,.42,0,E.PAD),box(-.24,.88,0,.10,.9,.36,0,E.PAD),box(-.30,.5,0,.06,1.0,.2,0,E.FR)];
+
+  /* desenvolvimento Arnold: palmas para o rosto na saída, giro durante a subida */
+  (function(){
+    T(def('arnold',{T:3.8,phases:['Gire e empurre','Volte girando','Segure','Respire'],hold:'db',dbAxis:'z',views:'std',floorR:1.0,props3:seat,
+      mM:[['delt_a','delt_l'],['triceps','trap_up','serratus']],
+      pose:function(s){var a=lerpA([36,0,168,0],[162,72,172,72],s);
+        return {hip:[-.05,.50],torso:0,head:0,arm:{a:[0,0]},armFK:FK(a),leg:{to:[.38,.08],bend:1},foot:0,stance:.18}}}),
+      'Deltoides (as três partes)','Tríceps, trapézio superior e serrátil');
+  })();
+
+  /* crucifixo inverso com halteres, tronco inclinado */
+  (function(){
+    var hip=[-.17,.88],t=68;
+    T(def('cruc_inv_halter',{T:3.2,phases:'open',hold:'db',dbAxis:'x',views:'std',floorR:1.0,
+      mM:[['delt_p','rhomb'],['trap_mid','teres','erector']],
+      pose:function(s){var a=lerp(8,88,s);
+        return {hip:hip,torso:t,head:-t*.35,arm:{a:[0,0]},armFK:FK([a,90,a-6,90]),leg:lg(0,.08),foot:0,stance:.16,kflare:.2}}}),
+      MT.dP+' e romboides','Trapézio médio, redondo menor e eretores');
+  })();
+
+  /* desenvolvimento unilateral com halter, em pé */
+  (function(){
+    var hip=[0,.94],sh=shp(hip,0);
+    T(def('desenv_unil',{T:3.4,phases:'push',hold:'db',single:'R',views:'std',floorR:1.0,
+      mM:[['delt_a','delt_l'],['triceps','trap_up','oblique']],
+      pose:function(s){var h=[sh[0]+.02,lerp(sh[1]+.18,sh[1]+.58,s)];
+        return {hip:hip,torso:lerp(0,-3,s),head:0,arm:{a:[0,0]},armR:{to:h,bend:-1},armL:{a:[8,16]},leg:{to:[.2,.08],bend:1},legL:{to:[-.2,.08],bend:1},foot:0,grip:lerp(.26,.20,s),eflare:lerp(1.0,.4,s),stance:.14}}}),
+      'Deltoides (anterior e lateral)','Tríceps, trapézio superior e oblíquos');
+  })();
+
+  /* elevação lateral sentado, com o tronco apoiado */
+  (function(){
+    T(def('elev_lat_sent',{T:3.2,phases:'up',hold:'db',dbAxis:'x',views:'std',floorR:1.0,props3:seat,
+      mM:[['delt_l'],['delt_a','trap_up','delt_p']],
+      pose:function(s){var a1=lerp(10,88,s);
+        return {hip:[-.05,.50],torso:0,head:0,arm:{a:[0,0]},armFK:FK([a1,lerp(55,82,s),a1-lerp(2,12,s),lerp(55,84,s)]),leg:{to:[.38,.08],bend:1},foot:0,stance:.18}}}),
+      MT.dL,'Deltoide anterior e trapézio superior');
+  })();
+
+  /* elevação em Y: braços sobem na diagonal, polegares para cima */
+  (function(){
+    T(def('elev_y',{T:3.4,phases:'up',hold:'db',dbAxis:'x',views:'std',floorR:1.0,
+      mM:[['delt_p','trap_lo'],['trap_mid','delt_l','rhomb']],
+      pose:function(s){var a=lerp(12,148,s),ph=lerp(24,40,s);
+        return {hip:[0,.94],torso:lerp(8,0,s),head:0,arm:{a:[0,0]},armFK:FK([a,ph,a-4,ph]),leg:lg(0,.08),foot:0,stance:.14}}}),
+      'Trapézio inferior e deltoide posterior','Trapézio médio, deltoide lateral e romboides');
+  })();
 })();
 
 
@@ -4717,6 +4860,54 @@ var LIVROS=[
 ];
 function livroDef(id){return LIVROS.filter(function(b){return b.id===id})[0]}
 
+/* Resumos curtos (escritos por nós) para despertar a leitura. Mostrados no card de cada livro. */
+var RESUMOS={
+ 'habitos-atomicos':'E se você não precisasse de grandes viradas, só de 1% melhor por dia? Clear mostra como pequenos ajustes no ambiente e na rotina somam resultados enormes com o tempo, e dá um passo a passo para tornar o hábito bom óbvio, fácil e prazeroso.',
+ 'mindset':'Dweck passou décadas estudando por que alguns desistem diante do erro e outros crescem com ele. A resposta está na crença sobre o próprio talento, e ela pode ser treinada. Um livro que muda a forma de olhar para falhas, elogios e desafios.',
+ 'em-busca-de-sentido':'O psiquiatra Viktor Frankl descreve o que viveu em campos de concentração e o que observou nas pessoas que resistiram. Dessa experiência nasce a ideia de que, mesmo sem escolher o que acontece, podemos escolher o sentido que damos a isso.',
+ 'coragem-nao-agradar':'Uma conversa entre um jovem inconformado e um filósofo que defende que ninguém precisa viver para cumprir expectativas alheias. Em formato de diálogo e com ideias de Adler, é uma leitura leve que desafia muita coisa que você dava como certa.',
+ 'dons-imperfeicao':'Brené Brown propõe dez escolhas para abandonar o perfeccionismo e o medo do que vão pensar. Mistura pesquisa com histórias pessoais para mostrar que sentir-se merecedor de amor e pertencimento começa por se aceitar.',
+ 'coragem-imperfeito':'Expor-se dói, mas esconder-se custa mais. A autora reúne anos de pesquisa para mostrar que a vulnerabilidade é a base da coragem, da criatividade e de relações em que dá para ser quem se é.',
+ 'autocompaixao':'Em vez de se cobrar com dureza, que tal tratar a si mesmo como trataria um bom amigo? Neff explica as três partes da autocompaixão e traz exercícios curtos para usar nos dias em que a autocrítica fala mais alto.',
+ 'feeling-good':'Um clássico da terapia cognitivo-comportamental. Burns ensina a identificar os pensamentos distorcidos que alimentam o desânimo e a escrevê-los de outra forma, com listas e exercícios para fazer ao longo da leitura.',
+ 'poder-do-habito':'Por que escovamos os dentes sem pensar e não conseguimos começar a correr? Duhigg explica o ciclo de gatilho, rotina e recompensa com histórias de empresas, atletas e pessoas comuns, e mostra como reescrever o que você repete no piloto automático.',
+ 'trabalho-focado':'Em um mundo cheio de notificações, quem consegue se concentrar de verdade leva vantagem. Newport apresenta o trabalho profundo e estratégias práticas para proteger blocos de foco e produzir mais em menos tempo.',
+ 'essencialismo':'Dizer sim a tudo é a forma mais rápida de não fazer nada bem. McKeown ensina a escolher o que realmente importa, a recusar sem culpa e a abrir espaço na agenda para o que vale o seu esforço.',
+ 'sete-habitos':'Um dos livros de desenvolvimento pessoal mais lidos do mundo. Covey parte do caráter, e não de truques, para propor sete hábitos que vão de assumir a responsabilidade a pensar em ganha-ganha e renovar as próprias energias.',
+ 'como-fazer-amigos':'Publicado em 1936 e ainda atual. Carnegie reúne princípios simples, como se interessar de verdade pelas pessoas, ouvir mais e reconhecer o que o outro faz bem, que melhoram conversas no trabalho e na vida pessoal.',
+ 'evitar-preocupacoes':'Carnegie junta histórias reais e técnicas objetivas para lidar com a preocupação: descobrir o pior cenário possível, agir sobre o que dá para resolver e deixar de lado o que não depende de você.',
+ 'garra':'O que separa quem chega longe de quem fica pelo caminho? Duckworth pesquisou cadetes, estudantes e vendedores e conclui que paixão aliada à persistência pesa muito. O livro mostra como desenvolver as duas.',
+ 'ikigai':'Inspirado em moradores de Okinawa, uma das regiões com maior longevidade do mundo, o livro propõe encontrar a sua razão de levantar da cama. Leitura curta, tranquila, com dicas de pequenos hábitos do dia a dia.',
+ 'alquimista':'Santiago, um jovem pastor, deixa a vida conhecida para seguir um sonho recorrente. A fábula fala de ouvir o coração, de lidar com o medo de mudar e de perceber que o caminho já faz parte do tesouro.',
+ 'poder-do-agora':'Tolle sugere que boa parte do nosso sofrimento vem de viver preso ao passado ou ao futuro. O livro convida a observar os pensamentos e a voltar ao momento presente. Tem tom espiritual, então vale ler com olhar próprio.',
+ 'biblioteca-estoica':'Reúne textos de Marco Aurélio, Epicteto e Sêneca, pensadores que ensinaram a separar o que depende de nós do que não depende. Frases curtas, práticas e escritas há quase dois mil anos, que ainda ajudam em dias de pressão.',
+ 'rapido-devagar':'O psicólogo Daniel Kahneman, ganhador do Nobel, explica os dois modos de pensar: o rápido e intuitivo e o lento e analítico. Entender quando cada um falha ajuda a decidir melhor e a desconfiar de certezas fáceis.',
+ 'antifragil':'Algumas coisas apenas resistem ao caos, outras melhoram com ele. Taleb chama isso de antifragilidade e usa exemplos da vida, da saúde e dos negócios para mostrar como ganhar com a incerteza em vez de tentar evitá-la.',
+ 'psicologia-financeira':'Dinheiro tem menos a ver com planilha e mais com comportamento. Housel conta histórias curtas sobre paciência, risco, ganância e o que é suficiente, para ajudar a tomar decisões financeiras mais calmas. Não é recomendação de investimento.',
+ 'homem-mais-rico':'Parábolas passadas na antiga Babilônia ensinam princípios simples de dinheiro, como pagar-se primeiro, poupar uma parte do que entra e fazer o dinheiro trabalhar. Um clássico curto, fácil de ler em poucas noites.',
+ 'mais-esperto-diabo':'Hill imagina uma conversa com o próprio Diabo sobre o que mantém as pessoas presas à deriva. O livro fala de medo, hábitos e de assumir o comando da própria vida, em formato de entrevista e com tom bastante motivacional.',
+ 'pense-enriqueca':'Um dos livros motivacionais mais vendidos de todos os tempos. Hill reúne princípios como desejo claro, persistência e planejamento para quem quer sair do lugar. Tem linguagem de sua época, então convém ler com senso crítico.',
+ 'poder-subconsciente':'Murphy defende que os pensamentos que repetimos moldam a vida e propõe técnicas de visualização e afirmação. É um texto de inspiração, sem base científica, que pode ser lido como estímulo e não como método comprovado.',
+ 'autorresponsabilidade':'Paulo Vieira desafia o leitor a parar de culpar o contexto e agir sobre o que está ao seu alcance. Tem linguagem direta e exercícios para sair do papel de vítima e assumir as rédeas dos próprios resultados.',
+ 'sociedade-cansaco':'Ensaio curto do filósofo coreano-alemão Byung-Chul Han. Ele diz que deixamos de ser cobrados por outros e passamos a nos cobrar sozinhos, o que gera cansaço e esgotamento. Leitura densa, mas muito citada para pensar no ritmo de hoje.',
+ 'mito-sisifo':'Camus parte de uma pergunta incômoda, se a vida vale ser vivida mesmo sem uma resposta final, e chega a uma imagem forte: Sísifo empurrando a pedra, e ainda assim feliz. Ensaio filosófico curto e profundo sobre sentido e persistência.',
+ 'mulheres-lobos':'Usando contos e mitos, a psicanalista Clarissa Pinkola Estés fala da natureza instintiva, criativa e intuitiva das mulheres e de como retomá-la. Um livro denso, de leitura lenta, que muita gente relê.',
+ 'nada-pode-me-ferir':'David Goggins, ex-militar e ultramaratonista, conta a infância difícil, o excesso de peso e como foi atrás de limites cada vez maiores. O estilo é duro e intenso, com desafios que servem de inspiração, sem substituir orientação profissional.',
+ 'murakami-corrida':'Entre memórias e reflexões, o escritor Haruki Murakami conta o que a corrida diária fez por seu trabalho e seu temperamento. Um livro calmo sobre disciplina, envelhecimento e o prazer de correr sem pressa.',
+ 'nascido-correr':'McDougall segue uma tribo mexicana de corredores incríveis e levanta a pergunta: será que fomos feitos para correr? Mistura aventura, ciência e debates sobre tênis e lesões, e deixa muita gente com vontade de calçar o tênis.',
+ 'spark':'O psiquiatra John Ratey explica, com estudos, como o exercício físico afeta atenção, humor, ansiedade e aprendizado. É uma boa leitura para entender por que treinar faz tão bem à cabeça, além do corpo.',
+ 'nacao-dopamina':'A psiquiatra Anna Lembke mostra como prazer fácil em excesso (celular, comida, compras) desregula o equilíbrio do cérebro e deixa a gente sempre querendo mais. O livro traz casos reais e estratégias para recuperar esse equilíbrio.',
+ 'quatro-mil-semanas':'Em média, uma vida dura cerca de quatro mil semanas. Burkeman usa essa conta para questionar a obsessão por produtividade e propõe escolher bem o que fazer com o tempo, aceitando que nem tudo cabe.',
+ 'let-them':'A ideia central cabe em duas palavras: deixe-os. Quando alguém age de um jeito que você não controla, Mel Robbins sugere deixar que seja assim e concentrar-se no que você pode fazer. Leitura prática, direta e cheia de exemplos do cotidiano.',
+ 'inteligencia-emocional':'Daniel Goleman argumenta que perceber e lidar com as próprias emoções pesa muito na vida, no trabalho e nas relações. O livro reúne pesquisas sobre autocontrole, empatia e motivação e mostra que dá para treinar essas habilidades.',
+ 'comece-pelo-porque':'Simon Sinek defende que as pessoas se envolvem com o porquê de algo, não só com o que é feito. Com exemplos de empresas e líderes, o livro ajuda a encontrar a razão por trás do que você faz, na carreira ou na vida.'
+};
+LIVROS.forEach(function(b){b.r=RESUMOS[b.id]||b.d});
+
+/* capa: cor derivada do id, sempre a mesma para o mesmo livro */
+var CAPAS_PAL=[['#3a2418','#ee6a3c'],['#1c2a24','#9fc58b'],['#2c2616','#e6b34f'],['#2a1a1a','#e4685d'],['#1b2430','#7fb0e0'],['#2a1d2e','#c79bd6'],['#162a2c','#6fcfc6'],['#2d2416','#d9a066']];
+function capaCor(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return CAPAS_PAL[h%CAPAS_PAL.length]}
+
 /* ---------- Mentalidade: cálculo e gravador ---------- */
 var nf2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 function fmtHMS(sec){sec=Math.max(0,Math.round(sec));var H=Math.floor(sec/3600),M=Math.floor(sec%3600/60),ss=sec%60;return (H?H+':'+pad(M):String(M))+':'+pad(ss)}
@@ -5471,6 +5662,45 @@ function livrosParaVoce(){
   else{pick=['habitos-atomicos','mindset','em-busca-de-sentido'];motivo='Um bom começo: hábitos, mentalidade de crescimento e propósito. Faça o check-in por alguns dias e as sugestões passam a considerar o seu momento.'}
   return {l:pick.map(livroDef),m:motivo};
 }
+/* capa do livro: sempre uma capa gerada (arte própria, sem copiar nenhuma edição).
+   Onde o app tem acesso à internet, tenta trocar pela capa real, buscada na Open Library; se falhar, fica a gerada. */
+var capaTent={};
+var capaCache=(function(){try{return JSON.parse(localStorage.getItem('rumo.capas')||'{}')}catch(e){return {}}})();
+function capaSalvar(){try{localStorage.setItem('rumo.capas',JSON.stringify(capaCache))}catch(e){}}
+function capaGerada(b){
+  var c=capaCor(b.id),el=h('div',{class:'capa-g','aria-hidden':'true'},
+    h('span',{class:'capa-t'},b.t),h('span',{class:'capa-a'},b.a.split(' e ')[0]));
+  el.style.background='linear-gradient(160deg,'+c[0]+' 0%,#0b0c0e 120%)';
+  el.style.setProperty('--cc',c[1]);
+  return el;
+}
+function capaBuscar(b,img,box){
+  var rec=capaCache[b.id];
+  function mostrar(url){
+    img.onload=function(){box.classList.add('real');box.append(img)};
+    img.onerror=function(){capaCache[b.id]={x:1,d:Date.now()};capaSalvar()};
+    img.src=url;
+  }
+  if(rec&&rec.x&&Date.now()-rec.d<7*864e5)return;
+  if(rec&&rec.u){mostrar(rec.u);return}
+  if(typeof fetch!=='function'||capaTent[b.id])return;
+  capaTent[b.id]=1;
+  var q='https://openlibrary.org/search.json?limit=3&fields=cover_i,title&title='+encodeURIComponent(b.t)+'&author='+encodeURIComponent(b.a.split(' e ')[0]);
+  try{
+    fetch(q).then(function(r){return r.ok?r.json():null}).then(function(j){
+      var d=j&&j.docs&&j.docs.filter(function(x){return x.cover_i})[0];
+      if(!d){capaCache[b.id]={x:1,d:Date.now()};capaSalvar();return}
+      var u='https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg?default=false';
+      capaCache[b.id]={u:u};capaSalvar();mostrar(u);
+    }).catch(function(){})
+  }catch(e){}
+}
+function capaLivro(b){
+  var box=h('div',{class:'capa'},capaGerada(b)),img=new Image();
+  img.alt='Capa de '+b.t;img.decoding='async';img.referrerPolicy='no-referrer';
+  capaBuscar(b,img,box);
+  return box;
+}
 function cardLivro(b){
   var l=(S.livros||{})[b.id],st=l&&l.st;
   var tags=h('div',{class:'row tags'},
@@ -5483,8 +5713,9 @@ function cardLivro(b){
   });
   var q='https://www.google.com/search?tbm=bks&q='+encodeURIComponent(b.t+' '+b.a);
   return h('article',{class:'livro'},
-    tags,h('h3',{},b.t),h('p',{class:'sub mono'},b.a+(b.o?' · título original':'')),
-    h('p',{},b.d),h('p',{class:'note'},b.q),
+    h('div',{class:'lv-top'},capaLivro(b),
+      h('div',{class:'lv-info'},tags,h('h3',{},b.t),h('p',{class:'sub mono'},b.a+(b.o?' · título original':'')))),
+    h('p',{class:'lv-resumo'},h('b',{},'Resumo '),b.r||b.d),h('p',{class:'note'},b.q),
     acoes,
     l&&l.nota?h('p',{class:'note'},'Vou aplicar: '+l.nota):null,
     l&&l.min?h('p',{class:'sub mono'},fmtMin(l.min)+' de leitura registrados'):null,
