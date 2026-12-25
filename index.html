@@ -42,7 +42,7 @@ html,body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--bod
 <style>
 body{min-height:100%;background:radial-gradient(1200px 500px at 85% -10%,#1d1612 0,transparent 60%),var(--ink)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-.app{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:18px 16px 120px}
+.app{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 120px}
 h1,h2,h3,p{margin:0}
 h1,h2{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:.95;text-wrap:balance}
 h1{font-size:clamp(38px,7vw,64px)}
@@ -355,6 +355,11 @@ body.recording{overflow:hidden}
 .lv-resumo{margin:0;font-size:14px;line-height:1.5;color:var(--bone)}
 .lv-resumo b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);font-weight:500}
 @media (max-width:360px){.capa{flex-basis:70px;width:70px}.capa-t{font-size:12px}}
+.lb-niveis{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:10px}
+.lb-niveis li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline;font-size:14px;line-height:1.4}
+.lb-niveis b{font-size:12px;letter-spacing:.06em;color:var(--ember);font-weight:500}
+.lb-niveis strong{font-weight:600}
+.btn.ghost{background:transparent}
 </style>
 
 <div class="app">
@@ -5117,6 +5122,56 @@ function novosRecordes(a,lista){
   return out;
 }
 
+/* ---------- Lembretes de retorno (app nativo) ----------
+   O app agenda 3 avisos a partir da última vez que foi usado: 16 h, 72 h e mais de 100 h.
+   O agendamento é feito no celular (app nativo). Na versão web/PWA não há como avisar com o app fechado. */
+var LB={perm:null};
+function lbNativo(){return !!(window.RN&&RN.native&&typeof RN.call==='function')}
+function lbLigado(){return S.lembretes!==false}
+function lbNome(){var n=S.profile&&S.profile.nome;return typeof n==='string'?n.trim().split(/\s+/)[0]||'':''}
+function lbSync(pedir){
+  if(!lbNativo())return Promise.resolve(null);
+  return RN.call('lembretes',{on:lbLigado(),nome:lbNome(),pedir:!!pedir}).then(function(r){
+    if(r&&typeof r.permitido==='boolean'&&r.permitido!==LB.perm){LB.perm=r.permitido;try{if(location.hash==='#perfil')render()}catch(e){}}
+    return r;
+  },function(){return null});
+}
+function lbCard(){
+  var on=lbLigado(),nativo=lbNativo();
+  var nivel=function(h,t,d){return h2('li',{},h2('b',{class:'mono'},h),h2('span',{},h2('strong',{},t),' '+d))};
+  function h2(tag,at){var e=document.createElement(tag);for(var k in at){if(k==='class')e.className=at[k];else e.setAttribute(k,at[k])}
+    for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+  var estado=nativo
+    ?(on?(LB.perm===false?'Avisos ligados, mas as notificações estão bloqueadas no aparelho. Libere o Rumo nas configurações do celular.':'Ativado. Os avisos chegam no celular, em horário comum (entre 8h e 22h).'):'Desativado. Você não receberá avisos de retorno.')
+    :'Os avisos funcionam no app instalado (Android e iPhone). Na versão aberta pelo navegador, o celular não permite avisar com o app fechado.';
+  var btn=h2('button',{type:'button',class:'btn'+(on?'':' ghost')},on?'Lembretes ativados':'Lembretes desativados');
+  btn.addEventListener('click',function(){S.lembretes=!lbLigado();save();lbSync(lbLigado());render()});
+  return h2('section',{class:'card lembretes'},
+    h2('p',{class:'eyebrow'},'Lembretes'),
+    h2('p',{class:'sub'},'Se você ficar um tempo sem abrir o Rumo, o app avisa em três momentos:'),
+    h2('ul',{class:'lb-niveis'},
+      nivel('16 h','Lembrete leve','para marcar o que fez hoje.'),
+      nivel('72 h','Algo novo para ver','a frase do dia, seu plano e uma leitura.'),
+      nivel('100 h+','Hora de voltar aos trilhos','um recomeço simples, com uma meta pequena.')),
+    h2('div',{},btn),
+    h2('p',{class:'note'},estado));
+}
+function lbInit(){
+  try{
+    var vp0=VIEWS.perfil;
+    VIEWS.perfil=function(){var r=vp0.apply(this,arguments);try{r.insertBefore(lbCard(),r.lastElementChild)}catch(e){}return r};
+  }catch(e){}
+  try{if(location.hash==='#perfil')render()}catch(e){}
+  if(!lbNativo())return;
+  /* primeira vez depois do cadastro: pede a permissão de notificação uma única vez */
+  setTimeout(function(){
+    var pedir=!!S.onboarded&&!S.lbAsked&&lbLigado();
+    if(pedir){S.lbAsked=true;save()}
+    lbSync(pedir);
+  },1800);
+  try{document.addEventListener('visibilitychange',function(){if(!document.hidden)lbSync(false)})}catch(e){}
+}
+
 /* ---------- Mentalidade: telas ---------- */
 var menteTab='ativ',menteAtSel='corr',menteFiltro='todos',menteLivrosN=12,menteHistN=6;
 function icoAt(id){var s=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true',class:'ati'});s.innerHTML=atDef(id).icone;return s}
@@ -6717,6 +6772,7 @@ initDb();
 initSample();
 initOwner();
 geoInit();
+try{lbInit()}catch(e){}
 })();
 </script>
 <script>
