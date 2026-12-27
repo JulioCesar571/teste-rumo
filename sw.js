@@ -1,5 +1,5 @@
 /* Rumo: modo offline (opcional). Guarda a página no aparelho. */
-const VERSAO='rumo-unico-2026-12-27-1';
+const VERSAO='rumo-unico-2026-12-27-3';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.add('./')).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSAO).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
