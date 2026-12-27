@@ -289,6 +289,61 @@ textarea{width:100%;background:var(--iron);border:1px solid var(--line);border-r
 .fz-steps{margin:0 0 4px;padding-left:20px;display:grid;gap:8px;color:var(--bone);font-size:14px;line-height:1.45}
 .fz-steps li::marker{color:var(--ember);font-family:var(--mono)}
 
+/* ---------- Hoje compacto ---------- */
+.view.hoje{gap:12px}
+.hoje .card{padding:16px;gap:8px}
+.hero.hz{grid-template-columns:1fr auto;gap:12px;padding:16px;border-radius:16px}
+.hero.hz .hero-txt{gap:6px;min-width:0}
+.hero.hz h1{font-size:clamp(24px,7.4vw,32px);line-height:1.02;margin:0}
+.hero.hz .lead{font-size:14px;line-height:1.35;margin:0}
+.hero.hz .eyebrow{font-size:10px}
+.hero.hz .pill{font-size:10px;padding:2px 9px}
+.hero.hz .ringwrap{width:108px;justify-self:end}
+.hero.hz .ringc .big{font-size:30px}
+.hero.hz .ringc .eyebrow{font-size:9px;letter-spacing:.1em}
+@media (min-width:700px){.hero.hz{grid-template-columns:1fr 150px;padding:22px}.hero.hz .ringwrap{width:150px}.hero.hz .ringc .big{font-size:40px}}
+.fzc{gap:8px}
+.fzc .fz-q{font-size:clamp(19px,5.2vw,24px);line-height:1.18}
+.fzc .fz-q.lg{font-size:clamp(17px,4.6vw,21px)}
+.fzc .fz-q.xl{font-size:15px;line-height:1.45}
+.fz-line{margin:0;font-size:13px;line-height:1.3}
+.fz-line .fz-r{color:var(--ash)}
+.fzc::before{font-size:96px;top:-14px}
+.fzc .fz-b{gap:6px}
+.fzc .fz-b .btn{flex:0 0 auto}
+.btn.ic{min-width:40px;padding:6px 10px;flex:0 0 auto}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:820px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{justify-content:flex-start;gap:6px;text-decoration:none;color:inherit}
+.tile .big{font-size:30px;white-space:nowrap}
+.tile .big small{font-size:10px;margin-left:4px}
+.tile .sub{font-size:12px;line-height:1.3;min-height:16px}
+.tile .btn.sm{margin-top:auto;justify-content:center;text-align:center;min-height:40px;font-size:13px;padding:6px 8px}
+.tile .btn.tl{pointer-events:none}
+.tile .stepper{gap:6px}
+.tile .stepper button{width:40px;height:40px;border-radius:10px;font-size:20px;flex:none}
+.tile .stepper .big{font-size:24px;flex:1;text-align:center}
+.row.tight{gap:6px;flex-wrap:nowrap;margin-top:auto}
+.row.tight .btn.sm{margin-top:0;min-width:0}
+.btn.grow{flex:1}
+.mz{flex-direction:row;align-items:center;gap:12px}
+.mz-t{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.mz-h{margin:0;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.05}
+.mz .big{font-size:26px}
+.mz>.btn{flex:0 0 auto;max-width:42%;font-size:13px;padding:10px 12px;line-height:1.2}
+.sw{font-size:12px}
+.cp .list.tight{gap:6px}
+.chk.sm{min-height:44px;padding:8px 12px}
+.wk.low .t{height:38px}
+.wk.low{gap:6px}
+.note.sm{font-size:11px;padding-left:10px}
+.form2>*{min-width:0}
+.form2 input[type=time]{width:100%;min-width:0;box-sizing:border-box}
+.tile .stepper{gap:4px}
+.tile .stepper button{width:36px;height:36px;font-size:18px}
+.tile .stepper .big{font-size:20px}
+.tile .btn.tl{display:flex;align-items:center;justify-content:center}
+
 /* mentalidade */
 body.recording{overflow:hidden}
 .rec{position:fixed;inset:0;z-index:70;background:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -721,79 +776,100 @@ function focusLine(){
   if(!d.sono)return 'Registre as horas de sono da última noite.';
   return 'Dia em ordem. Mantenha o ritmo.';
 }
+function sonoModal(k){
+  var d=gd(k),sm=sonoMeta(),close;
+  var ini=h('input',{id:'s-ini',type:'time',value:d.sonoIni||'',onchange:function(){setSonoTimes(k,ini.value,fim.value)}});
+  var fim=h('input',{id:'s-fim',type:'time',value:d.sonoFim||'',onchange:function(){setSonoTimes(k,ini.value,fim.value)}});
+  function agora(){var n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())}
+  var body=h('div',{class:'list'},
+    h('p',{class:'sub'},'Meta de sono: '+hm(sm)+'. Corrija os horários se precisar.'),
+    h('div',{class:'form2'},fld('Dormi às',ini,'s-ini'),fld('Acordei às',fim,'s-fim')),
+    h('div',{class:'row'},
+      h('button',{type:'button',class:'btn sm',onclick:function(){setSonoTimes(k,agora(),fim.value);close()}},'Fui dormir agora'),
+      h('button',{type:'button',class:'btn sm',onclick:function(){setSonoTimes(k,ini.value,agora());close()}},'Acordei agora')),
+    d.sono>0&&d.sono<5?h('p',{class:'note'},'Menos de 5 horas. Se o registro estiver incompleto, corrija os horários.'):
+      h('p',{class:'note'},'Registro manual por enquanto. A detecção automática (celular parado por 5 horas ou mais) fica para a versão de app.'),
+    h('button',{type:'button',class:'btn pri',onclick:function(){close()}},'Pronto'));
+  close=modal('Sono da última noite',body);
+}
 function viewHoje(){
   var now=new Date(),k=key(now),d=gd(k),i=info(k),sc=dayScore(k),p=P();
   var sched=S.sched.indexOf(now.getDay())>-1,st=streak(),hr=now.getHours();
   var hi=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
   var dateTxt=now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  var root=h('div',{class:'view'});
+  var root=h('div',{class:'view hoje'});
 
-  root.append(h('section',{class:'hero'},
+  /* 1. resumo do dia: saudação, foco e placar lado a lado */
+  root.append(h('section',{class:'hero hz'},
     h('div',{class:'hero-txt'},
       h('p',{class:'eyebrow'},dateTxt),
       h('h1',{},hi+', '+p.nome),
       h('p',{class:'lead'},focusLine()),
       h('div',{class:'row'},
-        h('span',{class:'pill '+(st>0?'hot':'')},st>0?st+(st===1?' dia':' dias')+' em sequência':'Sem sequência ainda'),
+        h('span',{class:'pill '+(st>0?'hot':'')},st>0?st+(st===1?' dia':' dias')+' em sequência':'Sem sequência'),
         h('span',{class:'pill'},sched?'Dia de treino':'Descanso'))),
     h('div',{class:'ringwrap',role:'img','aria-label':Math.round(sc*100)+'% do dia concluído'},ring(sc),
-      h('div',{class:'ringc'},h('span',{class:'big'},Math.round(sc*100)+'%'),h('span',{class:'eyebrow'},'placar do dia')))));
+      h('div',{class:'ringc'},h('span',{class:'big'},Math.round(sc*100)+'%'),h('span',{class:'eyebrow'},'do dia')))));
 
   root.append(fraseCard());
 
-  var grid=h('div',{class:'grid'});
+  /* 2. quatro blocos curtos, dois por linha */
+  var tiles=h('div',{class:'tiles'});
 
-  grid.append(h('section',{class:'card'},
+  tiles.append(h('section',{class:'card tile'},
     h('p',{class:'eyebrow'},'Treino'),
     h('p',{class:'big'},i.treinou?'Feito':(sched?'Hoje':'Livre')),
-    h('p',{class:'sub'},i.treinou?d.workouts.length+(d.workouts.length>1?' sessões':' sessão')+' · '+i.minutes+' min · '+n0(i.burned)+' kcal queimadas':(sched?'Registre quando terminar para contar na semana.':'Dia de descanso. Se treinar mesmo assim, registre.')),
-    h('button',{type:'button',class:'btn '+(sched&&!i.treinou?'pri':''),onclick:function(){openWorkout(k)}},i.treinou?'Registrar outro treino':'Registrar treino')));
+    h('p',{class:'sub'},i.treinou?d.workouts.length+(d.workouts.length>1?' sessões':' sessão')+' · '+i.minutes+' min · '+n0(i.burned)+' kcal':(sched?'Registre ao terminar':'Dia de descanso')),
+    h('button',{type:'button',class:'btn sm '+(sched&&!i.treinou?'pri':''),onclick:function(){openWorkout(k)}},i.treinou?'Outro treino':'Registrar')));
 
   var over=i.ratio>i.hi;
-  grid.append(h('section',{class:'card'},
-    h('p',{class:'eyebrow'},'Calorias de hoje'),
-    h('p',{class:'big'},n0(i.eaten),h('small',{},'de '+n0(i.meta)+' kcal')),
+  tiles.append(h('a',{class:'card tile',href:'#nutricao','aria-label':'Calorias de hoje: '+n0(i.eaten)+' de '+n0(i.meta)+' kcal. Abrir nutrição'},
+    h('p',{class:'eyebrow'},'Calorias'),
+    h('p',{class:'big'},n0(i.eaten),h('small',{},'/ '+n0(i.meta))),
     bar(i.eaten/i.meta,over?'amber':''),
-    h('p',{class:'sub'},'Gasto estimado '+n0(i.base+i.burned)+' kcal, com '+n0(i.burned)+' vindas de treinos e atividades.'),
-    h('a',{class:'btn',href:'#nutricao',style:'text-align:center;text-decoration:none'},'Abrir nutrição')));
+    h('p',{class:'sub'},'Gasto '+n0(i.base+i.burned)+' kcal'),
+    h('span',{class:'btn sm tl'},'Abrir nutrição')));
 
   var am=aguaMeta();
-  grid.append(h('section',{class:'card'},
+  tiles.append(h('section',{class:'card tile'},
     h('p',{class:'eyebrow'},'Água'),
     stepper(d.agua+' / '+am,function(){setAgua(k,-1)},function(){setAgua(k,1)},'copos de água'),
     bar(d.agua/am,'sage'),
-    h('p',{class:'sub'},n1(d.agua*.25)+' L de '+n1(am*.25)+' L · copos de 250 ml')));
+    h('p',{class:'sub'},n1(d.agua*.25)+' L de '+n1(am*.25)+' L')));
 
   var sm=sonoMeta();
-  var ini=h('input',{id:'s-ini',type:'time',value:d.sonoIni||'',onchange:function(){setSonoTimes(k,ini.value,fim.value)}});
-  var fim=h('input',{id:'s-fim',type:'time',value:d.sonoFim||'',onchange:function(){setSonoTimes(k,ini.value,fim.value)}});
-  function agora(){var n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())}
-  grid.append(h('section',{class:'card'},
-    h('p',{class:'eyebrow'},'Sono da última noite'),
-    h('p',{class:'big'},d.sono?hm(d.sono):'—',h('small',{},'meta '+hm(sm))),
+  var sbtn=!d.sonoIni?'Fui dormir':(!d.sonoFim?'Acordei':'Editar');
+  function agoraS(){var n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())}
+  tiles.append(h('section',{class:'card tile'},
+    h('p',{class:'eyebrow'},'Sono'),
+    h('p',{class:'big'},d.sono?hm(d.sono):'—',h('small',{},'/ '+hm(sm))),
     bar(d.sono/sm,'sage'),
-    h('div',{class:'form2'},fld('Dormi às',ini,'s-ini'),fld('Acordei às',fim,'s-fim')),
-    h('div',{class:'row'},
-      h('button',{type:'button',class:'btn sm',onclick:function(){setSonoTimes(k,agora(),fim.value)}},'Fui dormir agora'),
-      h('button',{type:'button',class:'btn sm',onclick:function(){setSonoTimes(k,ini.value,agora())}},'Acordei agora')),
-    d.sono>0&&d.sono<5?h('p',{class:'note'},'Menos de 5 horas. Se o registro estiver incompleto, corrija os horários.'):
-      h('p',{class:'note'},'Registro manual por enquanto. A detecção automática (celular parado por 5 horas ou mais) fica para a versão de app.')));
+    h('p',{class:'sub'},d.sono>0&&d.sono<5?'Menos de 5 h: confira':(d.sonoIni&&d.sonoFim?d.sonoIni+' às '+d.sonoFim:'Última noite')),
+    h('div',{class:'row tight'},
+      h('button',{type:'button',class:'btn sm grow',onclick:function(){
+        if(!d.sonoIni)setSonoTimes(k,agoraS(),d.sonoFim||'');
+        else if(!d.sonoFim)setSonoTimes(k,d.sonoIni,agoraS());
+        else sonoModal(k);
+      }},sbtn),
+      h('button',{type:'button',class:'btn sm ic','aria-label':'Editar horários de sono',onclick:function(){sonoModal(k)}},'✎'))));
+  root.append(tiles);
 
-  grid.append(menteCardHoje());
+  /* 3. mentalidade e hábitos */
+  root.append(menteCardHoje());
 
   var hb=has('habito_dia');
   if(hb.length){
-    grid.append(h('section',{class:'card'},
+    root.append(h('section',{class:'card cp'},
       h('p',{class:'eyebrow'},'Hábitos do dia'),
-      h('div',{class:'list'},hb.map(function(g){
+      h('div',{class:'list tight'},hb.map(function(g){
         var on=!!d.hab[g.id];
-        return h('button',{type:'button',class:'chk',role:'checkbox','aria-checked':String(on),onclick:function(){ed(k).hab[g.id]=!on;save();render()}},
+        return h('button',{type:'button',class:'chk sm',role:'checkbox','aria-checked':String(on),onclick:function(){ed(k).hab[g.id]=!on;save();render()}},
           h('span',{class:'box'}),h('span',{},title(g)));
       }))));
   }
-  root.append(grid);
 
-  var w=weekStats(),wk=h('div',{class:'wk'});
+  /* 4. semana, em tira baixa */
+  var w=weekStats(),wk=h('div',{class:'wk low'});
   w.ds.forEach(function(dt){
     var kk=key(dt),isT=kk===k,s=dayScore(kk),tr=gd(kk).workouts.length>0;
     wk.append(h('div',{class:isT?'today':''},
@@ -801,11 +877,11 @@ function viewHoje(){
       h('span',{class:'l'},DOW[dt.getDay()]),
       h('span',{class:'dot'+(tr?' on':''),title:tr?'Treinou':'Sem treino'})));
   });
-  root.append(h('section',{class:'card'},
-    h('div',{class:'row between'},h('p',{class:'eyebrow'},'Esta semana'),
-      h('span',{class:'sub mono'},w.treinos+'/'+S.sched.length+' treinos · '+n0(w.kcal)+' kcal · '+w.dieta+' dias no plano')),
+  root.append(h('section',{class:'card cp'},
+    h('p',{class:'eyebrow'},'Esta semana'),
+    h('p',{class:'sub mono sw'},w.treinos+'/'+S.sched.length+' treinos · '+n0(w.kcal)+' kcal · '+w.dieta+' dias no plano'),
     wk,
-    h('p',{class:'note'},'A altura da barra é o placar de cada dia. O ponto verde marca os dias com treino.')));
+    h('p',{class:'note sm'},'Barra: placar do dia. Ponto verde: dia com treino.')));
   return root;
 }
 function setAgua(k,n){var d=ed(k);d.agua=Math.max(0,Math.min(30,d.agua+n));save();render()}
@@ -4229,29 +4305,33 @@ function frNota(q){
 function frClass(q){return 'fz-q'+(q.t.length>140?' xl':q.t.length>70?' lg':'')}
 
 function fraseCard(){
-  var k=key(new Date());
-  var c=h('section',{class:'card frase','aria-label':'Frase do dia'});
+  var k=key(new Date()),mais=false;
+  var c=h('section',{class:'card frase fzc','aria-label':'Frase do dia'});
   function paint(){
     var at=frAtual(k),q=FR[at.i],fav=frFav(q);
     c.textContent='';
+    var nota=frNota(q);
     c.append(
       h('p',{class:'eyebrow'},at.extra?'Outra frase para hoje':'Frase do dia'),
       h('blockquote',{class:frClass(q),'aria-live':'polite'},q.t),
-      h('div',{class:'fz-by'},
-        h('p',{class:'fz-a'},q.a),
-        h('p',{class:'fz-r'},q.r)),
-      h('p',{class:'fz-n'},frNota(q)));
+      h('p',{class:'fz-line'},h('span',{class:'fz-a'},q.a),h('span',{class:'fz-r'},' · '+q.r)));
+    if(!q.v)c.append(h('p',{class:'fz-n'},nota));
     var row=h('div',{class:'fz-b'});
     row.append(
-      h('button',{type:'button',class:'btn sm',onclick:function(){frOutra(k);paint()}},'Outra frase'),
-      h('button',{type:'button',class:'btn sm','aria-pressed':String(fav),onclick:function(){frToggleFav(q);paint()}},fav?'★ Salva':'☆ Salvar'));
-    var cp=h('button',{type:'button',class:'btn sm',onclick:function(){frCopiar(q,cp)}},'Copiar');
-    row.append(cp);
-    row.append(h('button',{type:'button',class:'btn sm',onclick:function(){openFrasePost(q)}},'Compartilhar'));
-    row.append(h('button',{type:'button',class:'btn sm',onclick:openWidget},S.proPreview?'Widget':'Widget · PRO'));
-    if(at.extra)row.append(h('button',{type:'button',class:'btn sm',onclick:function(){frS().extra=null;save();paint()}},'Voltar à do dia'));
-    row.append(h('button',{type:'button',class:'btn sm',onclick:function(){openFrases(paint)}},'Ver todas ('+frS().fav.length+' salvas)'));
+      h('button',{type:'button',class:'btn sm','aria-pressed':String(fav),onclick:function(){frToggleFav(q);paint()}},fav?'★ Salva':'☆ Salvar'),
+      h('button',{type:'button',class:'btn sm',onclick:function(){openFrasePost(q)}},'Compartilhar'),
+      h('button',{type:'button',class:'btn sm',onclick:function(){frOutra(k);paint()}},'Outra'),
+      h('button',{type:'button',class:'btn sm ic','aria-expanded':String(mais),'aria-label':'Mais opções da frase',onclick:function(){mais=!mais;paint()}},mais?'×':'⋯'));
     c.append(row);
+    if(mais){
+      var m=h('div',{class:'fz-b fz-more'});
+      var cp=h('button',{type:'button',class:'btn sm',onclick:function(){frCopiar(q,cp)}},'Copiar');
+      m.append(cp,h('button',{type:'button',class:'btn sm',onclick:openWidget},S.proPreview?'Widget':'Widget · PRO'));
+      if(at.extra)m.append(h('button',{type:'button',class:'btn sm',onclick:function(){frS().extra=null;save();paint()}},'Voltar à do dia'));
+      m.append(h('button',{type:'button',class:'btn sm',onclick:function(){openFrases(paint)}},'Ver todas ('+frS().fav.length+' salvas)'));
+      c.append(m);
+      if(q.v&&nota)c.append(h('p',{class:'fz-n'},nota));
+    }
   }
   paint();
   return c;
@@ -5851,17 +5931,15 @@ function viewMente(){
 
 /* card na tela inicial */
 function menteCardHoje(){
-  var k=key(new Date()),m=mente(k),w=weekStats(),pct=clamp(w.min/150);
-  var c=h('section',{class:'card'},h('p',{class:'eyebrow'},'Mentalidade'));
-  if(m&&m.humor){
-    c.append(h('p',{class:'big'},HUM[m.humor-1],h('small',{},'humor hoje')),
-      h('p',{class:'sub'},'Confiança em mim: '+CONFL[m.conf-1].toLowerCase()+'.'));
-  }else{
-    c.append(h('p',{class:'big'},'Check-in'),h('p',{class:'sub'},'Como você está hoje? Leva 15 segundos e ajuda a ver o que funciona para você.'));
-  }
-  c.append(bar(pct,pct>=1?'sage':''),h('p',{class:'sub'},n0(w.min)+' de 150 min de movimento na semana'),
-    h('a',{class:'btn '+(m&&m.humor?'':'pri'),href:'#mentalidade',style:'text-align:center;text-decoration:none'},m&&m.humor?'Abrir mentalidade':'Fazer check-in e iniciar atividade'));
-  return c;
+  var k=key(new Date()),m=mente(k),w=weekStats(),pct=clamp(w.min/150),feito=!!(m&&m.humor);
+  return h('section',{class:'card cp mz'},
+    h('div',{class:'mz-t'},
+      h('p',{class:'eyebrow'},'Mentalidade'),
+      feito?h('p',{class:'big'},HUM[m.humor-1],h('small',{},'humor hoje')):h('p',{class:'mz-h'},'Check-in de 15 segundos'),
+      h('p',{class:'sub'},feito?'Confiança em mim: '+CONFL[m.conf-1].toLowerCase():'Como você está hoje?'),
+      bar(pct,pct>=1?'sage':''),
+      h('p',{class:'sub sw'},n0(w.min)+' de 150 min de movimento na semana')),
+    h('a',{class:'btn '+(feito?'':'pri'),href:'#mentalidade',style:'text-align:center;text-decoration:none'},feito?'Abrir':'Check-in e atividade'));
 }
 recLoad();
 
